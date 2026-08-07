@@ -13,18 +13,17 @@ const paymentRoutes = require("./routes/paymentRoutes");
 const ticketRoutes = require("./routes/ticketRoutes");
 
 const app = express();
-
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "https://fp-event-ticketing-platform.vercel.app/",
+      "https://fp-event-ticketing-platform.vercel.app",
     ],
     credentials: true,
   }),
 );
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(helmet());
 app.use(morgan("dev"));
 app.use(cookieParser());
