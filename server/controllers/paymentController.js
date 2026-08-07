@@ -104,7 +104,7 @@ const initializePayment = async (req, res) => {
         message: "Sorry, all tickets for this tier have been booked.",
       });
     }
-    console.log(process.env.PAYSTACK_CALLBACK_URL);
+   
 
     // Call Paystack
     const payment = await initializeTransaction({
