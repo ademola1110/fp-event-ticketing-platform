@@ -213,7 +213,7 @@ const Home = () => {
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-4xl font-bold text-center text-gray-800">
-            Explore Categories
+            Events Categories
           </h2>
 
           <p className="text-center text-gray-500 mt-4 max-w-2xl mx-auto">

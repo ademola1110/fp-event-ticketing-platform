@@ -31,10 +31,13 @@ import MyBookings from "./pages/MyBookings";
 import AttendeeBookingDetails from "./pages/AttendeeBookingDetails";
 import Payment from "./pages/Payment";
 import Profile from "./pages/Profile";
+import ScrollToTop from "./components/ScrollToTop";
+import ScrollUpButton from "./components/ScrollToTopButton";
 
 export default function App() {
   return (
     <>
+      <ScrollToTop />
       <Navbar />
 
       <Routes>
@@ -125,6 +128,7 @@ export default function App() {
       </Routes>
 
       <Footer />
+      <ScrollUpButton />
     </>
   );
 }
