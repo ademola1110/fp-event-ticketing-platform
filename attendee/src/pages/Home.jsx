@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaMosque } from "react-icons/fa";
+
 import {
   Music4,
   MicVocal,
@@ -110,13 +111,19 @@ const Home = () => {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Fetch events from backend
   const getEvents = async () => {
     try {
+      setLoading(true);
+
       const response = await api.get("/events");
 
-      setEvents(response.data.events);
+      // Your backend returns the events inside response.data.events
+      setEvents(response.data.events || []);
     } catch (error) {
       console.error("Error fetching events:", error);
+
+      setEvents([]);
     } finally {
       setLoading(false);
     }
@@ -128,16 +135,16 @@ const Home = () => {
 
   return (
     <div>
-      {/* Hero Section */}
+      {/* HERO SECTION */}
       <section
         className="relative min-h-[90vh] flex items-center bg-cover bg-center"
         style={{
           backgroundImage:
-            'url("https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1600&q=80")',
+            "url('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1600&q=80')",
         }}
       >
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="absolute inset-0 bg-black/50"></div>
 
         <div className="relative max-w-7xl mx-auto px-6 w-full z-10">
           <div className="max-w-3xl">
@@ -169,7 +176,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* How It Works */}
+      {/* HOW IT WORKS */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-4xl font-bold text-center text-gray-800">
@@ -202,7 +209,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Categories */}
+      {/* CATEGORIES */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-4xl font-bold text-center text-gray-800">
@@ -214,17 +221,17 @@ const Home = () => {
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-14">
-            {categories.map((cat) => {
-              const Icon = cat.icon;
+            {categories.map((category) => {
+              const Icon = category.icon;
 
               return (
                 <div
-                  key={cat.name}
-                  className={`${cat.color} rounded-xl p-6 text-center hover:shadow-lg transition duration-300 cursor-pointer`}
+                  key={category.name}
+                  className={`${category.color} rounded-xl p-6 text-center hover:shadow-lg transition duration-300 cursor-pointer`}
                 >
                   <Icon size={48} strokeWidth={2} className="mx-auto" />
 
-                  <h3 className="text-lg font-bold mt-4">{cat.name}</h3>
+                  <h3 className="text-lg font-bold mt-4">{category.name}</h3>
                 </div>
               );
             })}
@@ -232,7 +239,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Upcoming Events */}
+      {/* UPCOMING EVENTS */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center">
@@ -245,11 +252,13 @@ const Home = () => {
             </p>
           </div>
 
+          {/* Loading */}
           {loading ? (
             <div className="flex justify-center mt-12">
               <Loader />
             </div>
           ) : events.length === 0 ? (
+            /* No Events */
             <div className="text-center py-12">
               <h3 className="text-xl font-semibold text-gray-700">
                 No events available.
@@ -258,6 +267,7 @@ const Home = () => {
               <p className="text-gray-500 mt-2">Please check back later.</p>
             </div>
           ) : (
+            /* Events */
             <>
               <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-14">
                 {events.slice(0, 3).map((event) => (
@@ -265,6 +275,7 @@ const Home = () => {
                 ))}
               </div>
 
+              {/* View All Events */}
               {events.length > 3 && (
                 <div className="text-center mt-10">
                   <Link
@@ -280,7 +291,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Features */}
+      {/* FEATURES */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-4xl font-bold text-center text-gray-800">
@@ -351,4 +362,3 @@ const Home = () => {
 };
 
 export default Home;
- 
