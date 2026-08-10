@@ -153,7 +153,7 @@ const Home = () => {
             </h1>
 
             <p className="mt-6 text-lg text-gray-200">
-              Book tickets for concerts, conferences, seminars, sports,
+              Book tickets for concerts, conferences, seminars, workshops, sports,
               religious gatherings and much more - all in one place.
             </p>
 
