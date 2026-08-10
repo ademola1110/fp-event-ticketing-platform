@@ -46,11 +46,6 @@ const EventCard = ({ event }) => {
           <span>{new Date(event.eventDate).toDateString()}</span>
         </div>
 
-        {/* Starting Price */}
-        <h3 className="text-2xl font-bold text-blue-700 mt-4">
-          From ₦{lowestPrice.toLocaleString()}
-        </h3>
-
         {/* View Details */}
         <Link
           to={`/events/${event._id}`}
