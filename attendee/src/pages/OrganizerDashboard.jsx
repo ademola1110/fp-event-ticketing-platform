@@ -4,9 +4,12 @@ import { CalendarDays, PlusCircle, ClipboardList, User } from "lucide-react";
 import api from "../services/api";
 import Loader from "../components/Loader";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
 
 const OrganizerDashboard = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [dashboard, setDashboard] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -14,11 +17,9 @@ const OrganizerDashboard = () => {
     try {
       const response = await api.get("/dashboard/organizer");
 
-      console.log(response.data);
-
       setDashboard(response.data.dashboard);
     } catch (error) {
-      console.error(error);
+      console.error("Error loading organizer dashboard:", error);
     } finally {
       setLoading(false);
     }
@@ -36,9 +37,10 @@ const OrganizerDashboard = () => {
     <div className="min-h-screen bg-gray-100 p-6">
       {/* Page Title */}
 
+      {/* Welcome Message */}
       <div className="mb-8">
         <h1 className="text-4xl font-bold text-gray-800">
-          Organizer Dashboard
+          Welcome, {user?.firstName || user?.username || "Organizer"}
         </h1>
 
         <p className="text-gray-500 mt-2">Manage your events and bookings.</p>
@@ -103,7 +105,7 @@ const OrganizerDashboard = () => {
           </h2>
         </div>
 
-       {/* Booking Details */}
+        {/* Booking Details */}
         <div className="bg-white rounded-xl shadow p-6">
           <p className="text-gray-500">Total Bookings</p>
 

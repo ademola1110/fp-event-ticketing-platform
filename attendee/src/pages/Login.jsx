@@ -26,8 +26,6 @@ const Login = () => {
 
     try {
       const response = await login(formData);
-      console.log("Login response:", response);
-      console.log("Token:", response.token);
       showNotification(response.message);
 
       setTimeout(() => {

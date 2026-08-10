@@ -155,21 +155,11 @@ const CreateEvent = () => {
   return (
     <div className="max-w-5xl mx-auto py-10 px-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
         <div>
           <h1 className="text-4xl font-bold text-gray-800">Create Event</h1>
 
           <p className="text-gray-500 mt-2">Create and publish your event.</p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => navigate("/dashboard")}
-          className="text-blue-700 hover:text-blue-800 font-medium"
-        >
-          Dashboard
-        </button>
-      </div>
 
       {/* Form */}
       <div className="bg-white rounded-xl shadow-md p-6 md:p-8">

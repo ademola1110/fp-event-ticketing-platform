@@ -19,8 +19,11 @@ import api from "../services/api";
 import Loader from "../components/Loader";
 import AdminDashboardCard from "../components/AdminDashboardCard";
 import { useNotification } from "../context/NotificationContext";
+import { useAuth } from "../context/AuthContext";
+
 
 const AdminDashboard = () => {
+  const { user } = useAuth();
   const { showNotification } = useNotification();
 
   const [statistics, setStatistics] = useState(null);
@@ -32,7 +35,7 @@ const AdminDashboard = () => {
 
       setStatistics(response.data.dashboard);
     } catch (error) {
-      console.error(error);
+      console.error("Error loading admin dashboard:", error);
 
       showNotification(
         error.response?.data?.message || "Unable to load dashboard.",
@@ -55,9 +58,11 @@ const AdminDashboard = () => {
     <div className="max-w-7xl mx-auto py-10 px-6">
       {/* Heading */}
 
-      <div className="mb-10">
-        <h1 className="text-4xl font-bold">Admin Dashboard</h1>
-
+      {/* Welcome Message */}
+      <div className="mb-8">
+        <h1 className="text-4xl font-bold text-gray-800">
+          Welcome, {user?.firstName || user?.username || "Admin"}
+        </h1>
         <p className="text-gray-500 mt-2">
           Monitor users, events, bookings and platform revenue.
         </p>
