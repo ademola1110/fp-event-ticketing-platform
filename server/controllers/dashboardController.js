@@ -137,7 +137,7 @@ const adminDashboard = async (req, res) => {
       (event) => event.status === "draft",
     ).length;
 
-const rejectedEvents = events.filter((event) => event.status === "reject").length;
+const rejectedEvents = events.filter((event) => event.status === "rejected").length;
 
     const cancelledEvents = events.filter(
       (event) => event.status === "cancelled",
