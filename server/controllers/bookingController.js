@@ -145,7 +145,7 @@ const getSingleBooking = async (req, res) => {
     const booking = await Booking.findById(id)
       .populate(
         "event",
-        "title venue location eventDate eventTime bannerImage status",
+        "title venue location eventDate eventTime coverImage status",
       )
       .populate("attendee", "firstName lastName email phone");
 
@@ -346,7 +346,7 @@ const getOrganizerBookingDetails = async (req, res) => {
       .populate("attendee", "firstName lastName email phone")
       .populate(
         "event",
-        "title venue location eventDate eventTime bannerImage organizer",
+        "title venue location eventDate eventTime coverImage organizer",
       );
 
     if (!booking) {
@@ -391,7 +391,7 @@ const getAllBookings = async (req, res) => {
     // Fetch all bookings with attendee and event
     let bookings = await Booking.find()
       .populate("attendee", "firstName lastName email phone")
-      .populate("event", "title venue location eventDate eventTime")
+      .populate("event", "title venue location eventDate eventTime coverImage")
       .sort({ createdAt: -1 });
 
     // Server-side search
