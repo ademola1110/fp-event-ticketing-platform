@@ -5,7 +5,8 @@ import { useAuth } from "../context/AuthContext";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [showDesktopProfileMenu, setShowDesktopProfileMenu] = useState(false);
+  const [showMobileProfileMenu, setShowMobileProfileMenu] = useState(false);
 
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ const Navbar = () => {
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
-        setShowProfileMenu(false);
+        setShowDesktopProfileMenu(false);
       }
     };
 
@@ -49,6 +50,7 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 bg-white shadow-md">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+        {/* Logo */}
         <Link to="/" className="text-2xl font-bold text-blue-700">
           TicketNG
         </Link>
@@ -86,23 +88,25 @@ const Navbar = () => {
             <>
               <div ref={profileRef} className="relative">
                 <button
-                  onClick={() => setShowProfileMenu(!showProfileMenu)}
+                  onClick={() =>
+                    setShowDesktopProfileMenu(!showDesktopProfileMenu)
+                  }
                   className="flex items-center gap-2 px-4 py-2 rounded-lg border border-blue-700 text-blue-700 hover:bg-blue-700 hover:text-white transition"
                 >
                   Profile
                   <ChevronDown
                     size={18}
                     className={`transition-transform ${
-                      showProfileMenu ? "rotate-180" : ""
+                      showDesktopProfileMenu ? "rotate-180" : ""
                     }`}
                   />
                 </button>
 
-                {showProfileMenu && (
+                {showDesktopProfileMenu && (
                   <div className="absolute right-0 mt-2 w-60 bg-white border rounded-lg shadow-lg overflow-hidden z-50">
                     <Link
                       to={dashboardLink}
-                      onClick={() => setShowProfileMenu(false)}
+                      onClick={() => setShowDesktopProfileMenu(false)}
                       className="block px-4 py-3 hover:bg-gray-100"
                     >
                       {dashboardName}
@@ -110,7 +114,7 @@ const Navbar = () => {
 
                     <Link
                       to="/profile"
-                      onClick={() => setShowProfileMenu(false)}
+                      onClick={() => setShowDesktopProfileMenu(false)}
                       className="block px-4 py-3 hover:bg-gray-100"
                     >
                       Profile Settings
@@ -119,6 +123,7 @@ const Navbar = () => {
                 )}
               </div>
 
+              {/* Desktop Logout */}
               <button
                 onClick={handleLogout}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition"
@@ -189,10 +194,12 @@ const Navbar = () => {
 
           {user ? (
             <>
-              {/* Mobile Profile Dropdown */}
+              {/* Mobile Profile */}
               <div className="border-t">
                 <button
-                  onClick={() => setShowProfileMenu(!showProfileMenu)}
+                  onClick={() =>
+                    setShowMobileProfileMenu(!showMobileProfileMenu)
+                  }
                   className="w-full flex items-center justify-between px-6 py-3 hover:bg-gray-100"
                 >
                   <span>Profile</span>
@@ -200,18 +207,18 @@ const Navbar = () => {
                   <ChevronDown
                     size={18}
                     className={`transition-transform ${
-                      showProfileMenu ? "rotate-180" : ""
+                      showMobileProfileMenu ? "rotate-180" : ""
                     }`}
                   />
                 </button>
 
-                {showProfileMenu && (
+                {showMobileProfileMenu && (
                   <div className="bg-gray-50">
                     <Link
                       to={dashboardLink}
                       onClick={() => {
                         setIsOpen(false);
-                        setShowProfileMenu(false);
+                        setShowMobileProfileMenu(false);
                       }}
                       className="block px-10 py-3 hover:bg-gray-200"
                     >
@@ -222,7 +229,7 @@ const Navbar = () => {
                       to="/profile"
                       onClick={() => {
                         setIsOpen(false);
-                        setShowProfileMenu(false);
+                        setShowMobileProfileMenu(false);
                       }}
                       className="block px-10 py-3 hover:bg-gray-200"
                     >
@@ -232,11 +239,12 @@ const Navbar = () => {
                 )}
               </div>
 
+              {/* Mobile Logout */}
               <button
                 onClick={() => {
                   handleLogout();
                   setIsOpen(false);
-                  setShowProfileMenu(false);
+                  setShowMobileProfileMenu(false);
                 }}
                 className="block w-full text-left px-6 py-3 hover:bg-gray-100 text-red-600"
               >
