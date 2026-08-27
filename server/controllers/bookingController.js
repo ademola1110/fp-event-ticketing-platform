@@ -104,7 +104,7 @@ const getMyBookings = async (req, res) => {
     })
       .populate(
         "event",
-        "title venue location eventDate eventTime bannerImage status",
+        "title venue location eventDate eventTime coverImage status",
       )
       .sort({ createdAt: -1 });
 
