@@ -67,7 +67,7 @@ const Contact = () => {
         "service_m3pwkld",
         "template_732tls9",
         form.current,
-        "9gsC5Ub9BImq-blxc",
+        "eRyRVZyJkSjp5WmCR",
       );
 
       showNotification("Message sent successfully!", "success");
